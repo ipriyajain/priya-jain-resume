@@ -5,43 +5,250 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Priya Jain — Resume</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#f3f4f6;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
-       color:#23282f;padding:22px 16px 48px}
-  .bar{max-width:900px;margin:0 auto 16px;display:flex;flex-wrap:wrap;gap:12px;
-       justify-content:space-between;align-items:center}
-  .bar h1{font-size:19px;font-weight:700;color:#1a2869;letter-spacing:-.01em}
-  .bar .sub{font-size:12.5px;color:#6b7280;margin-top:2px}
-  .links{display:flex;gap:9px;flex-wrap:wrap}
-  .btn{display:inline-block;padding:8px 15px;border-radius:7px;font-size:13px;
-       font-weight:600;text-decoration:none;border:1px solid #d7dae0;
-       background:#fff;color:#1a2869}
-  .btn.primary{background:#1a2869;color:#fff;border-color:#1a2869}
-  .sheet{max-width:900px;margin:0 auto;background:#fff;border-radius:10px;
-         box-shadow:0 2px 14px rgba(0,0,0,.09);overflow:hidden}
-  .sheet iframe{width:100%;height:1180px;border:0;display:block}
-  @media(max-width:620px){
-    .bar{flex-direction:column;align-items:flex-start}
-    .sheet iframe{height:760px}
+  @page { size: A4; margin: 12mm 13mm; }
+
+  :root{
+    --navy:#1a2869;
+    --ink:#23282f;
+    --ink2:#3d434d;
+    --mu:#6b7280;
+    --ln:#d7dae0;
+    --accent:#166534;
   }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+
+  html{-webkit-text-size-adjust:100%}
+
+  body{
+    font-family:"Calibri","Carlito","Segoe UI",Arial,sans-serif;
+    font-size:10pt;
+    line-height:1.42;
+    color:var(--ink);
+    background:#fff;
+  }
+
+  /* ───────────────────────── on screen ───────────────────────── */
+  @media screen{
+    body{background:#e9ecf0;padding-bottom:40px}
+
+    .toolbar{
+      position:sticky;top:0;z-index:10;
+      background:rgba(255,255,255,.93);
+      backdrop-filter:blur(8px);
+      border-bottom:1px solid #d7dae0;
+      padding:11px 20px;
+      display:flex;flex-wrap:wrap;gap:12px;
+      justify-content:space-between;align-items:center;
+    }
+    .tb-id{font-size:13.5px;font-weight:700;color:var(--navy);letter-spacing:-.01em}
+    .tb-id span{display:block;font-size:11px;font-weight:500;color:var(--mu);margin-top:1px}
+    .tb-links{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:7px 14px;border-radius:7px;font-size:12.5px;
+         font-weight:600;text-decoration:none;border:1px solid var(--ln);
+         background:#fff;color:var(--navy);white-space:nowrap}
+    .btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .btn:hover{border-color:var(--navy)}
+
+    .sheet{
+      width:100%;max-width:210mm;
+      margin:22px auto;
+      background:#fff;
+      padding:14mm 14mm 16mm;
+      box-shadow:0 3px 22px rgba(26,40,105,.13);
+      border-radius:3px;
+    }
+  }
+
+  @media screen and (max-width:760px){
+    .sheet{margin:12px auto;padding:20px 18px;border-radius:0}
+    body{font-size:11.2pt}
+  }
+
+  /* ───────────────────────── when printed ───────────────────────── */
+  @media print{
+    body{background:#fff}
+    .toolbar{display:none !important}
+    .sheet{max-width:none;width:auto;margin:0;padding:0;box-shadow:none;border-radius:0}
+  }
+
+  /* ───────────────────────── resume body ───────────────────────── */
+  .hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;
+       border-bottom:2.5px solid var(--navy);padding-bottom:9px;margin-bottom:11px}
+  .hdr h1{font-size:25pt;font-weight:700;color:var(--navy);line-height:1;letter-spacing:-.01em}
+  .hdr .role{font-size:10pt;font-weight:600;color:var(--ink2);letter-spacing:.1em;
+             text-transform:uppercase;margin-top:5px}
+  .contact{font-size:8.6pt;color:var(--ink2);text-align:right;line-height:1.65;white-space:nowrap}
+  .contact a{color:var(--ink2);text-decoration:none}
+
+  @media screen and (max-width:620px){
+    .hdr{flex-direction:column;gap:9px}
+    .hdr h1{font-size:22pt}
+    .contact{text-align:left;white-space:normal}
+  }
+
+  h2{font-size:9.2pt;font-weight:700;color:var(--navy);letter-spacing:.14em;
+     text-transform:uppercase;margin:11px 0 6px;padding-bottom:3px;
+     border-bottom:1px solid var(--ln)}
+
+  p.summary{font-size:9.6pt;line-height:1.5;color:var(--ink2);text-align:justify}
+
+  ul.ach{list-style:none}
+  ul.ach li{position:relative;padding-left:12px;margin-bottom:3.5px;
+            font-size:9.4pt;line-height:1.45;color:var(--ink2)}
+  ul.ach li::before{content:"";position:absolute;left:0;top:.52em;
+                    width:4px;height:4px;border-radius:50%;background:var(--navy)}
+  ul.ach b{color:var(--navy);font-weight:700}
+
+  .job{margin-bottom:9px;break-inside:avoid}
+  .job-hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .job-title{font-size:10.6pt;font-weight:700;color:var(--ink)}
+  .job-dates{font-size:8.6pt;font-weight:600;color:var(--mu);white-space:nowrap}
+  .job-org{font-size:9.2pt;font-weight:600;color:var(--navy);margin-bottom:3px}
+  .job-org .loc{font-weight:400;color:var(--mu)}
+  .job ul{list-style:none;margin-top:2px}
+  .job ul li{position:relative;padding-left:12px;margin-bottom:2.5px;
+             font-size:9.3pt;line-height:1.45;color:var(--ink2)}
+  .job ul li::before{content:"";position:absolute;left:0;top:.52em;
+                     width:3.5px;height:3.5px;border-radius:50%;background:var(--mu)}
+  .job ul li b{color:var(--navy);font-weight:700}
+
+  @media screen and (max-width:620px){
+    .job-hd{flex-direction:column;gap:1px}
+  }
+
+  .current{display:inline-block;background:#dcfce7;color:var(--accent);
+           font-size:7.4pt;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+           padding:1.5px 6px;border-radius:3px;margin-left:7px;vertical-align:1.5px}
+
+  p.inline{font-size:9.3pt;line-height:1.55;color:var(--ink2)}
+
+  .edu-row{display:flex;justify-content:space-between;gap:12px;
+           font-size:9.3pt;line-height:1.5;margin-bottom:2.5px}
+  .edu-row .what{color:var(--ink2)}
+  .edu-row .what b{color:var(--ink);font-weight:700}
+  .edu-row .when{color:var(--mu);font-size:8.6pt;font-weight:600;white-space:nowrap}
 </style>
 </head>
 <body>
 
-<div class="bar">
-  <div>
-    <h1>Priya Jain</h1>
-    <div class="sub">Senior Associate – Digital Ads · Performance Marketing</div>
-  </div>
-  <div class="links">
+<div class="toolbar">
+  <div class="tb-id">Priya Jain<span>Senior Associate – Digital Ads · Performance Marketing</span></div>
+  <div class="tb-links">
     <a class="btn primary" href="PriyaJainResume.pdf" download>Download PDF</a>
-    <a class="btn" href="resume.html">Open full page</a>
-    <a class="btn" href="https://ipriyajain.github.io/priya-jain-portfolio/">Portfolio</a>
+    <a class="btn" href="https://ipriyajain.github.io/priya-jain-portfolio/">View Portfolio</a>
+    <a class="btn" href="https://linkedin.com/in/priyaj99">LinkedIn</a>
   </div>
 </div>
 
 <div class="sheet">
-  <iframe src="resume.html" title="Priya Jain resume"></iframe>
+
+<div class="hdr">
+  <div>
+    <h1>Priya Jain</h1>
+    <div class="role">Performance Marketing · Paid Social &amp; Paid Search</div>
+  </div>
+  <div class="contact">
+    +91 91113 60128<br/>
+    ipriyajain4@gmail.com<br/>
+    linkedin.com/in/priyaj99<br/>
+    ipriyajain.github.io/priya-jain-portfolio<br/>
+    Bangalore, India
+  </div>
+</div>
+
+<h2>Profile</h2>
+<p class="summary">
+Performance marketer with <b>4+ years</b> across paid social, paid search, Amazon Ads and SEO for D2C, B2C and B2B brands in India and the US. Currently own five Indian D2C Meta accounts end-to-end — <b>₹1.46 Cr managed spend returning ₹6.06 Cr revenue at 4.17× blended ROAS</b> — covering full-funnel structure, catalogue/DPA, creative testing and retargeting. Build daily Meta → Shopify reconciliation pipelines so budget decisions run on real store revenue and MER rather than in-platform ROAS alone. Previously scaled US Google and Meta budgets to <b>$500K/month</b> and grew organic traffic <b>706%</b> in six months.
+</p>
+
+<h2>Notable Achievements</h2>
+<ul class="ach">
+  <li><b>Intent Farm:</b> Scaled a D2C footwear account +73% in monthly spend (₹5.60L → ₹9.65L) while holding ROAS above 7× every month — <b>7.42× across the full period</b> on ₹40.9L spend.</li>
+  <li><b>Intent Farm:</b> Grew a fragrance account's spend <b>+116% and ROAS +39% simultaneously</b>, taking purchases from 2,731 to 10,396/month while cutting CPA 43% (₹425 → ₹241).</li>
+  <li><b>Intent Farm:</b> Diagnosed a COD/RTO geography problem from Shopify billing data — return rates of 41–66% in distant states vs 5% near the warehouse — and cut CPM 56% while lifting add-to-carts 260%.</li>
+  <li><b>G2C Partners:</b> Delivered 6.42× average Meta ROAS on $591K revenue across 303 campaigns, with paid media budgets up to $500K/month.</li>
+  <li><b>G2C Partners:</b> Reduced CPA by 45% while scaling qualified lead volume 80% through funnel optimization, and built an end-to-end GA4/GTM/Meta Pixel/UTM attribution framework.</li>
+  <li><b>India Infotech:</b> Grew organic traffic 120% and secured 40+ first-page Google rankings within two years.</li>
+</ul>
+
+<h2>Experience</h2>
+
+<div class="job">
+  <div class="job-hd">
+    <span class="job-title">Senior Associate – Digital Ads<span class="current">Current</span></span>
+    <span class="job-dates">Jul 2026 – Present</span>
+  </div>
+  <div class="job-org">Intent Farm <span class="loc">· Bangalore, India</span></div>
+  <ul>
+    <li>Own five live Meta ad accounts end-to-end — footwear, fragrance, handloom apparel, plant protein and sports nutrition — managing <b>₹1.46 Cr of spend into ₹6.06 Cr revenue and 58,080 purchases</b> at 4.17× blended ROAS.</li>
+    <li>Built full-funnel TOF/MOF/BOF structures with catalogue/DPA and statics tested separately by product line; shifted budget triggers from ROAS to CPA where AOV variance was low enough that CPA isolates count noise.</li>
+    <li>Replaced 73 self-reversing manual budget edits with a nightly ±10% rule on a 16-day lookback, sized against measured ad-set spread rather than three-day noise.</li>
+    <li>Built a daily Meta → Shopify reconciliation and managed a supplements account to <b>MER instead of in-platform ROAS</b>, delivering its record month: 318 orders and ₹5.99L GMV on 2.7% less spend.</li>
+    <li>Ran creative diagnostics on a low-volume premium account where per-ad ROAS was statistically meaningless — used 3-second hook rate instead, lifting account ROAS from 1.20× to 2.75× through creative and placement reallocation rather than budget.</li>
+    <li>Diagnosed COD/RTO leakage by rebuilding geo rankings from Shopify billing city after proving Meta's region breakdown returns no conversion data; recommended prepaid-only gating for high-return cities.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-hd">
+    <span class="job-title">Performance Marketing Specialist</span>
+    <span class="job-dates">Jul 2025 – Feb 2026</span>
+  </div>
+  <div class="job-org">G2C Partners <span class="loc">· Indore, India</span></div>
+  <ul>
+    <li>Managed Google Search, Display and Meta campaigns across <b>$500K monthly budgets</b>, covering audience segmentation, bid strategy optimization and creative A/B testing.</li>
+    <li>Delivered 6.42× average Meta ROAS and $591K revenue across 303 campaigns spanning D2C ecommerce, healthcare lead generation and B2B dealerships.</li>
+    <li>Optimized the full conversion funnel through landing page experiments, CRO testing and audience retargeting, achieving a <b>35% lift in conversion rates</b>.</li>
+    <li>Configured GA4 event tracking, GTM containers, Meta Pixel and UTM parameters, establishing a complete attribution model for real-time cross-channel reporting.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-hd">
+    <span class="job-title">Digital Marketing Expert</span>
+    <span class="job-dates">Feb 2023 – May 2025</span>
+  </div>
+  <div class="job-org">India Infotech <span class="loc">· Indore, India</span></div>
+  <ul>
+    <li>Developed and executed an organic growth strategy combining SEO content creation, technical optimization and social media management across all channels.</li>
+    <li>Conducted on-page SEO audits and optimized metadata, page structure and internal linking across <b>40+ priority pages</b> to improve SERP visibility.</li>
+    <li>Performed deep keyword research using Ahrefs, SEMrush, Keyword Planner and Search Console, building a pipeline of <b>800+ rankable keyword opportunities</b>.</li>
+  </ul>
+</div>
+
+<div class="job">
+  <div class="job-hd">
+    <span class="job-title">Digital Marketing Intern</span>
+    <span class="job-dates">Aug 2022 – Jan 2023</span>
+  </div>
+  <div class="job-org">Digital Mind Web Solution <span class="loc">· Indore, India</span></div>
+  <ul>
+    <li>Planned and executed 5+ multi-channel campaigns, coordinating creative assets, audience targeting and budget allocation across paid and organic platforms.</li>
+    <li>Managed the content calendar for Instagram, Facebook and LinkedIn, producing 60+ posts monthly and growing the follower base 15%.</li>
+    <li>Ran Google Ads and Meta Ads (₹25,000+/month), testing copy and creative variants and reporting weekly via Google Analytics and Meta Ads Manager.</li>
+  </ul>
+</div>
+
+<h2>Core Skills</h2>
+<p class="inline">
+Paid Social (Meta) · PPC / Paid Search · D2C Growth · Catalogue &amp; DPA · Full-Funnel Campaign Architecture · Creative Testing &amp; Diagnostics · Retargeting · MER &amp; Blended Reporting · Attribution Modeling · Funnel Optimization · Conversion Rate Optimization (CRO) · A/B Testing · COD / RTO &amp; Geo Analysis · Budget Pacing &amp; Automated Rules · Demand &amp; Lead Generation · SEM · SEO · Amazon Advertising
+</p>
+
+<h2>Tools</h2>
+<p class="inline">
+Meta Ads Manager · Meta Ads API · Google Ads · Amazon Ads · GA4 · Google Tag Manager · Meta Pixel &amp; Conversions API · Looker Studio · Shopify · GoKwik · Shiprocket · Google Search Console · SEMrush · Ahrefs · Screaming Frog · Google Keyword Planner · WordPress · Excel / Google Sheets
+</p>
+
+<h2>Education</h2>
+<div class="edu-row"><span class="what"><b>Master of Business Administration (MBA)</b> — DAVV, Indore</span><span class="when">2024 – 2026</span></div>
+<div class="edu-row"><span class="what"><b>PCDMS — Professional Certificate in Digital Marketing and Strategy</b> — IIDE, Mumbai</span><span class="when">2025 – 2026</span></div>
+<div class="edu-row"><span class="what"><b>Graphic Designing and Digital Marketing</b> — ZICA and Digital Mind Web Solution, Indore</span><span class="when">2021 – 2022</span></div>
+<div class="edu-row"><span class="what"><b>Bachelor of Commerce, Honours (B.Com Hons.)</b> — DAVV, Indore</span><span class="when">2016 – 2019</span></div>
+
+<h2>Certifications</h2>
+<div class="edu-row"><span class="what">Google Analytics Certification · Google Ads Certification · Content Strategy — IIDE</span><span class="when">2025 – 2026</span></div>
+
 </div>
 
 </body>
