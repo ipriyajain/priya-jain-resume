@@ -1,16 +1,48 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Priya Jain Resume</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        h1 { color: #333; }
-        iframe { width: 100%; height: 800px; border: 1px solid #ddd; }
-    </style>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Priya Jain — Resume</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#f3f4f6;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+       color:#23282f;padding:22px 16px 48px}
+  .bar{max-width:900px;margin:0 auto 16px;display:flex;flex-wrap:wrap;gap:12px;
+       justify-content:space-between;align-items:center}
+  .bar h1{font-size:19px;font-weight:700;color:#1a2869;letter-spacing:-.01em}
+  .bar .sub{font-size:12.5px;color:#6b7280;margin-top:2px}
+  .links{display:flex;gap:9px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:8px 15px;border-radius:7px;font-size:13px;
+       font-weight:600;text-decoration:none;border:1px solid #d7dae0;
+       background:#fff;color:#1a2869}
+  .btn.primary{background:#1a2869;color:#fff;border-color:#1a2869}
+  .sheet{max-width:900px;margin:0 auto;background:#fff;border-radius:10px;
+         box-shadow:0 2px 14px rgba(0,0,0,.09);overflow:hidden}
+  .sheet iframe{width:100%;height:1180px;border:0;display:block}
+  @media(max-width:620px){
+    .bar{flex-direction:column;align-items:flex-start}
+    .sheet iframe{height:760px}
+  }
+</style>
 </head>
 <body>
-    <h1>Priya Jain - Resume</h1>
-    <p><a href="PriyaJainResume.pdf" download>Download PDF</a></p>
-    <iframe src="PriyaJainResume.pdf"></iframe>
+
+<div class="bar">
+  <div>
+    <h1>Priya Jain</h1>
+    <div class="sub">Senior Associate – Digital Ads · Performance Marketing</div>
+  </div>
+  <div class="links">
+    <a class="btn primary" href="PriyaJainResume.pdf" download>Download PDF</a>
+    <a class="btn" href="resume.html">Open full page</a>
+    <a class="btn" href="https://ipriyajain.github.io/priya-jain-portfolio/">Portfolio</a>
+  </div>
+</div>
+
+<div class="sheet">
+  <iframe src="resume.html" title="Priya Jain resume"></iframe>
+</div>
+
 </body>
 </html>
